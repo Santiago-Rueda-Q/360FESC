@@ -1,0 +1,480 @@
+\documentclass[12pt,letterpaper]{article}
+
+% ===================== PAQUETES =====================
+\usepackage[spanish,es-tabla]{babel}
+\shorthandoff{<>}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning, shapes.geometric, arrows.meta, backgrounds, fit}
+\usepackage{multirow}
+\usepackage{xurl}
+\usepackage{float}
+\usepackage{eso-pic}
+
+% ===================== CONFIGURACIÓN DE PÁGINA (APA 7ma Edición) =====================
+% En APA 7ma edición los márgenes estándar son de 1 pulgada (2.54 cm).
+% Dado que se usa una hoja membretada institucional FESC con cabecera y pie preimpresos,
+% se otorga margen superior e inferior prudente para evitar sobreposición con el membrete.
+\geometry{top=3.5cm, bottom=2.8cm, left=2.54cm, right=2.54cm}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    citecolor=black
+}
+
+\titleformat{\section}{\large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\small\bfseries}{\thesubsubsection}{1em}{}
+\emergencystretch=3em
+
+% Encabezados limpios, sin líneas, numeración limpia en el pie de página
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% Membrete oficial institucional FESC en todas las páginas
+\AddToShipoutPictureBG{%
+    \includegraphics[width=\paperwidth,height=\paperheight]{img/fesc_hoja_membrete.jpg}%
+}
+
+\begin{document}
+\shorthandoff{<>}
+
+% ===================== PORTADA FORMAL =====================
+\begin{titlepage}
+    \centering
+    \vspace*{1.2cm}
+    
+    {\Large \textbf{360 FESC: SISTEMA WEB INTERACTIVO BASADO EN RECORRIDOS VIRTUALES 360° E INMERSIVOS PARA EL FORTALECIMIENTO DE LA PRESENCIA DIGITAL INSTITUCIONAL}}\\[2.2cm]
+
+    {\large \textbf{FUNDACIÓN DE ESTUDIOS SUPERIORES COMFANORTE FESC}}\\
+    {\large \textbf{FACULTAD DE INGENIERÍA}}\\
+    {\large \textbf{DIRECCIÓN DE INGENIERÍA DE SOFTWARE}}\\[2.2cm]
+
+    {\large Asignatura: Tecnologías Emergentes}\\
+    {\large Entrega: Documentación Técnica, Manual de Usuario y Evidencias de Desarrollo}\\[2.5cm]
+
+    \begin{minipage}{0.85\textwidth}
+        \centering
+        {\large \textbf{Presentado por:}}\\[0.2cm]
+        {\large Santiago Rueda Quintero}\\[1.5cm]
+        
+        {\large \textbf{Docente:}}\\[0.2cm]
+        {\large Jenny Esmeralda Zabaleta Suárez}\\[1.5cm]
+    \end{minipage}
+
+    \vfill
+
+    {\large San José de Cúcuta, Norte de Santander}\\
+    {\large 2026}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ========================================================
+% SECCIÓN 1: INTRODUCCIÓN Y PLANTEAMIENTO DEL PROBLEMA
+% ========================================================
+\section{Introducción y Planteamiento del Problema}
+
+\subsection{Introducción}
+El proyecto \textbf{360 FESC} aborda el diseño y construcción de una solución tecnológica inmersiva orientada a la visualización, navegación y exploración virtual de las instalaciones físicas de la Fundación de Estudios Superiores Comfanorte (FESC), sede San José de Cúcuta. Su finalidad es otorgar a aspirantes de bachillerato, nuevos estudiantes universitarios, cuerpo docente y comunidad en general un entorno digital interactivo de libre acceso para recorrer el campus universitario mediante panoramas esféricos 360° de alta definición, superando barreras geográficas y económicas.
+
+\subsection{Planteamiento del Problema}
+En el marco de la transformación digital de la educación superior en América Latina, las instituciones educativas requieren canales digitales interactivos para proyectar su identidad y facilitar la acogida estudiantil. Actualmente, la FESC no dispone de una plataforma web propia de recorridos virtuales 360°, lo que representa una desventaja competitiva frente a instituciones pares de orden nacional y dificulta la orientación espacial de los estudiantes de primer ingreso en el campus.
+
+La pregunta problema que orienta el desarrollo es:
+\begin{center}
+\textit{¿Cómo construir una aplicación web interactiva basada en tecnologías inmersivas que fortalezca la presencia digital y facilite la orientación en la FESC?}
+\end{center}
+
+\subsection{Objetivos}
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Objetivo General:} Diseñar e implementar una aplicación web interactiva basada en tecnologías inmersivas orientada al fortalecimiento de la presencia digital y el posicionamiento institucional de la Fundación de Estudios Superiores Comfanorte (FESC).
+    \item \textbf{Objetivos Específicos:}
+    \begin{enumerate}
+        \item Analizar las tecnologías inmersivas y librerías abiertas (WebGL, Three.js, Leaflet.js) para su incorporación en una arquitectura web escalable.
+        \item Definir e implementar la arquitectura del sistema integrando un backend en Laravel y un frontend SPA reactivo en Vue.js 3.
+        \item Diseñar y modelar los componentes de interacción espacial mediante hotspots de navegación e informativos con calibración esférica ($\theta, \phi$).
+        \item Desarrollar un panel administrativo que permita la parametrización dinámica de zonas, panoramas y puntos de teletransporte en base de datos.
+    \end{enumerate}
+\end{itemize}
+
+\newpage
+
+% ========================================================
+% SECCIÓN 2: DOCUMENTACIÓN TÉCNICA Y ARQUITECTURA
+% ========================================================
+\section{Documentación Técnica}
+
+\subsection{Arquitectura General del Sistema}
+El sistema se implementó mediante una arquitectura desacoplada y modular orientada a servicios web bajo el patrón \textbf{Single Page Application (SPA)} en el frontend y \textbf{API RESTful} en el backend:
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Capa de Presentación (Frontend):} Construida con \textbf{Vue.js 3} (Composition API), estructurada con componentes reutilizables y empaquetada mediante \textbf{Vite}. Integra estilos responsivos con \textbf{Tailwind CSS} y componentes UI de \textbf{PrimeVue}.
+    \item \textbf{Motor Inmersivo 3D (WebGL):} Basado en la librería \textbf{Three.js}, implementa una geometría esférica invertida (\textit{Inverted Sphere Geometry}) sobre la cual se proyectan texturas equirrectangulares en formatos optimizados. Controla la cámara orbital y la detección de colisiones mediante raycasting.
+    \item \textbf{Capa Lógica y Backend:} Implementado con el framework PHP \textbf{Laravel}, encargado del enrutamiento de la API, controladores de recursos, lógica de autenticación y vinculación de archivos multimedia mediante enlaces simbólicos (\textit{storage symlinks}).
+    \item \textbf{Capa de Persistencia:} Motor relacional \textbf{MySQL / MariaDB} para almacenamiento estructurado de los espacios y hotspots, acompañado del almacenamiento local de imágenes 360° en el servidor.
+\end{itemize}
+
+En la Figura~\ref{fig:diagrama_arquitectura} se presenta el diagrama de arquitectura del sistema con una distribución limpia y espaciada para una lectura técnica óptima.
+
+\begin{figure}[H]
+\centering
+\vspace{0.2cm}
+\resizebox{0.95\textwidth}{!}{%
+\begin{tikzpicture}[
+    box/.style={rectangle, draw=black, thick, fill=white, minimum width=4.5cm, minimum height=1.1cm, align=center, font=\footnotesize},
+    layer/.style={rectangle, draw=black, dashed, inner sep=0.4cm, fill=gray!4},
+    arrow/.style={-{Stealth[length=2.5mm]}, thick}
+]
+
+% Capa 1: Usuario
+\node[box] (browser) {\textbf{Capa de Usuario}\\Navegador Web (Google Chrome, Edge, Safari)\\Renderizado Canvas / WebGL};
+
+% Capa 2: Frontend
+\node[box, below=1.5cm of browser, xshift=-3cm] (vue) {\textbf{Frontend Reactivo (SPA)}\\Vue.js 3 + Vite\\Router, TailwindCSS, PrimeVue};
+\node[box, below=1.5cm of browser, xshift=3cm] (three) {\textbf{Motor Gráfico Inmersivo}\\Three.js (Proyección Esférica 3D)\\Leaflet.js (Cartografía del Campus)};
+
+% Capa 3: Backend
+\node[box, below=1.6cm of vue, xshift=3cm] (laravel) {\textbf{Backend (API REST)}\\Laravel 11 / 12\\Controladores, Eloquent ORM, Rutas API};
+
+% Capa 4: Persistencia
+\node[box, below=1.5cm of laravel, xshift=-3cm] (db) {\textbf{Base de Datos Relacional}\\MySQL / MariaDB\\Tablas: \texttt{espacios}, \texttt{hotspots}, \texttt{users}};
+\node[box, below=1.5cm of laravel, xshift=3cm] (storage) {\textbf{Almacenamiento en Disco}\\Sistema de Archivos (\texttt{/storage})\\Panoramas Equirrectangulares};
+
+% Conexiones con espaciado claro
+\draw[arrow] (browser.south -| vue.north) -- node[left, font=\scriptsize] {Interacción / Eventos} (vue.north);
+\draw[arrow] (browser.south -| three.north) -- node[right, font=\scriptsize] {Buffer Gráfico 3D} (three.north);
+\draw[arrow] (vue) -- node[above, font=\scriptsize] {Control de Escena} (three);
+
+\draw[arrow] (vue.south) -- node[left, font=\scriptsize] {HTTP GET/POST (JSON)} (laravel.north -| vue.south);
+\draw[arrow] (laravel.south -| db.north) -- node[left, font=\scriptsize] {Consultas SQL} (db.north);
+\draw[arrow] (laravel.south -| storage.north) -- node[right, font=\scriptsize] {Lectura / Carga I/O} (storage.north);
+\draw[arrow, dashed] (storage.east) to [out=0, in=0, looseness=1.2] node[right, font=\scriptsize] {Texturas 360°} (three.east);
+
+% Agrupadores
+\begin{scope}[on background layer]
+    \node[layer, fit=(browser), label=above:\textbf{Capa de Interfaz de Usuario}] {};
+    \node[layer, fit=(vue) (three), label=above:\textbf{Capa de Presentación Web}] {};
+    \node[layer, fit=(laravel), label=above:\textbf{Capa de Lógica de Negocio y API}] {};
+    \node[layer, fit=(db) (storage), label=below:\textbf{Capa de Datos y Almacenamiento}] {};
+\end{scope}
+
+\end{tikzpicture}%
+}
+\vspace{0.2cm}
+\caption{Diagrama de arquitectura en capas del sistema 360 FESC.}
+\label{fig:diagrama_arquitectura}
+\end{figure}
+
+\newpage
+
+\subsection{Diagrama de Flujo e Interacción del Usuario}
+La interacción en el entorno virtual combina la proyección de la textura fotográfica con el cálculo espacial de los hotspots. En la Figura~\ref{fig:diagrama_flujo} se describe el flujo de eventos desencadenados durante la exploración inmersiva.
+
+\begin{figure}[H]
+\centering
+\vspace{0.2cm}
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=1.3cm,
+    startstop/.style={rectangle, rounded corners, minimum width=4cm, minimum height=0.85cm, text centered, draw=black, thick, fill=white, font=\footnotesize},
+    process/.style={rectangle, minimum width=4cm, minimum height=0.85cm, text centered, draw=black, thick, fill=gray!8, font=\footnotesize},
+    decision/.style={diamond, aspect=2.0, text centered, draw=black, thick, fill=white, font=\scriptsize},
+    arrow/.style={-{Stealth[length=2.5mm]}, thick}
+]
+
+\node (start) [startstop] {Inicio: Carga del Espacio Virtual};
+\node (api) [process, below of=start] {Petición API: GET \texttt{/api/espacios}};
+\node (load) [process, below of=api] {Carga de Textura y Render de Esfera};
+\node (calc) [process, below of=load] {Cálculo Trigonométrico de Hotspots};
+\node (listen) [decision, below=1.0cm of calc] {¿Tipo de Acción del Usuario?};
+
+\node (orbit) [process, left=1.0cm of listen] {Rotación de Cámara\\$(\Delta \theta, \Delta \phi)$};
+\node (hotspot) [process, right=1.0cm of listen] {Raycasting / Selección\\de Hotspot Interactivo};
+\node (dest) [startstop, below=1.0cm of hotspot] {Transición Suave y Carga\\de Nuevo Panorama};
+
+% Conexiones
+\draw[arrow] (start) -- (api);
+\draw[arrow] (api) -- (load);
+\draw[arrow] (load) -- (calc);
+\draw[arrow] (calc) -- (listen);
+
+\draw[arrow] (listen) -- node[above, font=\scriptsize] {Arrastrar} (orbit);
+\draw[arrow] (orbit) |- (load);
+
+\draw[arrow] (listen) -- node[above, font=\scriptsize] {Hacer Clic} (hotspot);
+\draw[arrow] (hotspot) -- (dest);
+\draw[arrow] (dest) |- (api);
+
+\end{tikzpicture}%
+}
+\vspace{0.2cm}
+\caption{Diagrama de flujo del visor inmersivo e interacción con hotspots.}
+\label{fig:diagrama_flujo}
+\end{figure}
+
+\subsection{Modelo Matemático de Posicionamiento de Hotspots}
+Cada punto interactivo se parametriza en el plano esférico mediante coordenadas polares ($\theta, \phi$) asociadas a una esfera de radio constante $r = 450$ unidades. Las coordenadas cartesianas tridimensionales de cada \textit{sprite} en Three.js se calculan mediante:
+\begin{equation}
+\begin{cases}
+X = r \cdot \cos(\phi) \cdot \sin(\theta) \\
+Y = r \cdot \sin(\phi) \\
+Z = r \cdot \cos(\phi) \cdot \cos(\theta)
+\end{cases}
+\end{equation}
+Donde:
+\begin{itemize}[leftmargin=1.2cm]
+    \item $\theta$ (theta) representa el ángulo azimutal horizontal ($0 \le \theta \le 2\pi$).
+    \item $\phi$ (phi) representa el ángulo de elevación vertical ($-\frac{\pi}{2} \le \phi \le \frac{\pi}{2}$).
+\end{itemize}
+
+\newpage
+
+\subsection{Estructura de Datos y Modelo Entidad-Relación}
+La persistencia de información en MySQL contempla las entidades principales modeladas en la Figura~\ref{fig:diagrama_er}.
+
+\begin{figure}[H]
+\centering
+\vspace{0.4cm}
+\begin{tikzpicture}[
+    entity/.style={rectangle, draw=black, thick, fill=white, inner sep=0.3cm, align=left, font=\scriptsize},
+    arrow/.style={-{Stealth[length=2.5mm]}, thick}
+]
+
+\node[entity] (espacios) {
+    \textbf{TABLA: ESPACIOS}\\\hline
+    \textbf{PK} id: INT UNSIGNED\\
+    nombre: VARCHAR(255)\\
+    slug: VARCHAR(255)\\
+    descripcion: TEXT\\
+    imagen\_360: VARCHAR(255)\\
+    campus: VARCHAR(100)\\
+    latitud: DOUBLE NULL\\
+    longitud: DOUBLE NULL\\
+    created\_at / updated\_at: TIMESTAMP
+};
+
+\node[entity, right=2.8cm of espacios] (hotspots) {
+    \textbf{TABLA: HOTSPOTS}\\\hline
+    \textbf{PK} id: INT UNSIGNED\\
+    \textbf{FK} espacio\_id: INT UNSIGNED\\
+    \textbf{FK} target\_espacio\_id: INT UNSIGNED NULL\\
+    titulo: VARCHAR(255)\\
+    descripcion: TEXT NULL\\
+    theta: DOUBLE\\
+    phi: DOUBLE\\
+    tipo: ENUM('info', 'link')\\
+    created\_at / updated\_at: TIMESTAMP
+};
+
+\draw[arrow] (hotspots.west) -- node[above, font=\scriptsize] {1 a N} (espacios.east);
+\draw[arrow] (hotspots.north) to [out=90,in=45, looseness=1.5] node[above, font=\scriptsize] {destino vinculado} (hotspots.east);
+
+\end{tikzpicture}
+\vspace{0.3cm}
+\caption{Diagrama Entidad-Relación de Espacios y Hotspots.}
+\label{fig:diagrama_er}
+\end{figure}
+
+\subsection{Estructura JSON Real Servida por la API}
+La API expone los hotspots vinculados a cada espacio mediante la estructura JSON consumida por Vue.js:
+
+\begin{center}
+\begin{minipage}{0.92\textwidth}
+\begin{verbatim}
+[
+  {
+    "id": 16,
+    "espacio_id": 4,
+    "titulo": "Entrada",
+    "theta": 0.803424,
+    "phi": -0.308585,
+    "tipo": "info",
+    "target_espacio_id": 5,
+    "target_espacio": {
+      "id": 5,
+      "nombre": "Pasillo Bloque C - A",
+      "slug": "pasillo-bloque-c-a"
+    }
+  },
+  {
+    "id": 17,
+    "espacio_id": 5,
+    "titulo": "Cafeteria",
+    "theta": 0.944330,
+    "phi": -0.148254,
+    "tipo": "info",
+    "target_espacio_id": 6
+  }
+]
+\end{verbatim}
+\end{minipage}
+\end{center}
+
+\newpage
+
+% ========================================================
+% SECCIÓN 3: MANUAL DE USUARIO
+% ========================================================
+\section{Manual de Usuario}
+
+\subsection{Requerimientos de Acceso}
+El sistema es accesible desde cualquier navegador web moderno que admita aceleración WebGL (Google Chrome, Microsoft Edge, Mozilla Firefox o Safari) tanto en computadores personales como en dispositivos móviles (smartphones y tabletas), sin necesidad de instalar plugins propietarios.
+
+\subsection{Página de Inicio y Selección de Sedes}
+\begin{enumerate}[leftmargin=1.2cm]
+    \item Abra el navegador e ingrese a la dirección: \texttt{http://127.0.0.1:8000}.
+    \item Se desplegará la pantalla de bienvenida institucional con la presentación del proyecto y los llamados a la acción.
+    \item Al desplazarse hacia abajo, encontrará la sección interactiva de \textbf{Sedes FESC}, donde podrá seleccionar el campus deseado (Cúcuta o sedes asociadas).
+    \item Para ingresar de inmediato a la experiencia 360°, haga clic en el botón principal \textbf{``Iniciar Recorrido''}.
+\end{enumerate}
+
+\subsection{Navegación en el Entorno Virtual 360°}
+Una vez iniciado el recorrido en la \textit{Entrada 5ta Avenida}:
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Exploración Esférica:} Mantenga presionado el botón izquierdo del ratón (o deslice el dedo en pantallas táctiles) y mueva el cursor en cualquier dirección para rotar la perspectiva en 360 grados.
+    \item \textbf{Control de Zoom:} Utilice la rueda del ratón o el gesto de pellizco para acercar o alejar la vista del entorno.
+    \item \textbf{Navegación mediante Hotspots:}
+    \begin{itemize}
+        \item Identifique los puntos circulares rojos con animación pulsante.
+        \item Al posar el cursor sobre un hotspot se destacará la etiqueta descriptiva del área de destino.
+        \item Al hacer clic sobre el punto, la cámara ejecuta una transición y carga el panorama enlazado.
+    \end{itemize}
+    \item \textbf{Menú Lateral de Recorridos (\textit{TourSidebar}):} Despliegue el panel lateral para visualizar la lista completa de espacios del campus y acceder directamente a cualquiera de ellos.
+\end{itemize}
+
+\subsection{Panel de Administración del Sistema}
+Para acceder al módulo administrativo, ingrese a la ruta \texttt{http://127.0.0.1:8000/admin}:
+\begin{enumerate}[leftmargin=1.2cm]
+    \item \textbf{Gestión de Zonas y Espacios:} Visualice el listado de áreas creadas, filtre por campus institucional y consulte el conteo de hotspots activos.
+    \item \textbf{Creación de Nuevas Zonas:} Haga clic en el botón \textbf{``Crear Zona''} para abrir el modal de registro, diligenciar nombre, slug, descripción y cargar la fotografía panorámica equirrectangular.
+    \item \textbf{Calibración Espacial de Hotspots:} Seleccione una zona y pulse \textbf{``Gestionar Hotspots''}. El sistema abrirá un visor interactivo donde podrá hacer clic directamente sobre la esfera para registrar las coordenadas ($\theta, \phi$) y asociar la zona de destino.
+\end{enumerate}
+
+\newpage
+
+% ========================================================
+% SECCIÓN 4: EVIDENCIAS DE FUNCIONAMIENTO
+% ========================================================
+\section{Evidencias de Funcionamiento}
+
+A continuación se presentan las capturas directas tomadas sobre la plataforma en ejecución, demostrando la operatividad de cada uno de los módulos desarrollados:
+
+\subsection{Módulo Principal (Frontend de Usuario)}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{img/01_home_principal.png}
+    \caption{Pantalla de inicio y presentación institucional de 360 FESC.}
+    \label{fig:ev_home}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{img/05_home_sedes_campus.png}
+    \caption{Sección de selección de Sedes y Campus institucionales en la página de inicio.}
+    \label{fig:ev_sedes}
+\end{figure}
+
+\newpage
+
+\subsection{Visor Inmersivo 360° y Navegación Espacial}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{img/02_visor_360_recorrido.png}
+    \caption{Visor panorámico 360° en la zona Entrada 5ta Avenida con hotspots activos.}
+    \label{fig:ev_visor}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{img/06_recorrido_sidebar_menu.png}
+    \caption{Visor 360° con menú lateral desplegado para navegación directa entre espacios.}
+    \label{fig:ev_sidebar}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{img/09_recorrido_mapa_inferior.png}
+    \caption{Modal inferior interactivo del plano de ubicación del campus FESC con marcadores y radar pulsante.}
+    \label{fig:ev_mapa_inferior}
+\end{figure}
+
+\newpage
+
+\subsection{Panel de Administración y Gestión Dinámica}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{img/03_admin_dashboard.png}
+    \caption{Dashboard administrativo con listado general de zonas y métricas de hotspots.}
+    \label{fig:ev_admin}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{img/07_admin_modal_crear_zona.png}
+    \caption{Modal administrativo para el registro de una nueva zona panorámica.}
+    \label{fig:ev_modal}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{img/10_admin_map_picker.png}
+    \caption{Herramienta de selección interactiva de coordenadas sobre el plano del campus en el panel de administración.}
+    \label{fig:ev_map_picker}
+\end{figure}
+
+\newpage
+
+\subsection{Editor Visual e Interactivo de Hotspots}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{img/04_editor_hotspots.png}
+    \caption{Modal interactivo de calibración visual y asignación de coordenadas de hotspots.}
+    \label{fig:ev_hotspot}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{img/08_admin_zonas_listado.png}
+    \caption{Vista detallada del inventario de zonas y herramientas de edición en el panel.}
+    \label{fig:ev_zonas}
+\end{figure}
+
+\newpage
+
+% ========================================================
+% SECCIÓN 5: CONCLUSIONES
+% ========================================================
+\section{Conclusiones}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Autonomía Tecnológica y Costos:} El uso exclusivo de herramientas de código abierto (Laravel, Vue.js, Three.js, MySQL) suprime la dependencia de plataformas comerciales privativas y elimina costos recurrentes de licenciamiento institucional.
+    \item \textbf{Experiencia Inmersiva Optimizada:} La implementación de proyecciones esféricas mediante WebGL permite tasas estables de renderizado en computadores de escritorio y dispositivos móviles sin necesidad de equipos de realidad virtual especializados.
+    \item \textbf{Escalabilidad de Contenidos:} La integración del panel de administración web y el editor interactivo de hotspots facilita el mantenimiento autónomo del recorrido, permitiendo incorporar futuros bloques, sedes y aulas de la FESC sin requerir modificaciones en el código fuente.
+\end{itemize}
+
+\end{document}

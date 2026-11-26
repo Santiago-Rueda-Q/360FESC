@@ -2,12 +2,13 @@ import { ref, onMounted, computed, watch } from 'vue';
 import { Icons } from '../utils/icons';
 import Viewer360 from '../components/Viewer360/index.vue';
 import TourSidebar from '../components/TourSidebar/index.vue';
+import CampusBottomMapModal from '../components/CampusBottomMapModal.vue';
 import { useRouter } from 'vue-router';
 import axios from 'axios';
 
 export default {
     name: 'Recorrido',
-    components: { Viewer360, TourSidebar },
+    components: { Viewer360, TourSidebar, CampusBottomMapModal },
     props: ['slug'],
     setup(props) {
         const router = useRouter();
@@ -29,9 +30,12 @@ export default {
                 // Fetch all spaces for the sidebar accordion
                 const allSpacesRes = await axios.get('/api/espacios');
                 locations.value = allSpacesRes.data.map(s => ({
+                    id: s.id,
                     name: s.nombre,
                     slug: s.slug,
-                    campus: s.campus
+                    campus: s.campus,
+                    map_x: s.map_x,
+                    map_y: s.map_y
                 }));
             } catch (error) {
                 console.error("Error cargando espacio:", error);
@@ -62,6 +66,11 @@ export default {
             router.push(`/recorrido/${slug}`);
         };
 
+        const handleNavigateFromMap = (slug) => {
+            handleNavigate(slug);
+            showMap.value = false;
+        };
+
         const goHome = () => {
             router.push('/');
         };
@@ -84,6 +93,7 @@ export default {
             campusName,
             onHotspotClick,
             handleNavigate,
+            handleNavigateFromMap,
             goHome,
             showLocation,
             Icons

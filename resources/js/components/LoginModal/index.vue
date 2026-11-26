@@ -5,7 +5,6 @@
                 <div class="login-modal glass animate__animated animate__zoomIn">
                     <button class="close-btn" @click="$emit('close')">&times;</button>
                     <div class="login-header">
-                        <img src="/logo-fesc.png" alt="FESC Logo" class="login-logo" onerror="this.src='https://fesc.edu.co/portal/images/logo_fesc.png'">
                         <h2>Acceso Administrativo</h2>
                     </div>
                     <form @submit.prevent="handleLogin" class="login-form">

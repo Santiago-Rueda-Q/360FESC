@@ -1,4 +1,4 @@
-# Stage 1: Build Vue assets
+# Build Vue assets
 FROM node:20-alpine AS build-assets
 WORKDIR /app
 COPY package*.json ./
@@ -6,7 +6,7 @@ RUN npm install
 COPY . .
 RUN npm run build
 
-# Stage 2: PHP & Nginx
+# PHP & Nginx
 FROM php:8.4-fpm-alpine
 
 # Install system dependencies
@@ -23,7 +23,7 @@ RUN apk add --no-cache \
     curl \
     oniguruma-dev
 
-# Install PHP extensions (including GD for WebP)
+# Install PHP extensions 
 RUN docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp
 RUN docker-php-ext-install pdo_mysql mbstring zip exif pcntl gd
 

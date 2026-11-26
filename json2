@@ -1,0 +1,113 @@
+[
+  {
+    "id": 4,
+    "nombre": "Entrada 5 Av",
+    "slug": "entrada-5-av",
+    "hotspots": [
+      {
+        "id": 16,
+        "espacio_id": 4,
+        "titulo": "Entrada",
+        "descripcion": null,
+        "theta": 0.8034240369062,
+        "phi": -0.3085857553368,
+        "target_espacio_id": 5,
+        "tipo": "info"
+      },
+      {
+        "id": 22,
+        "espacio_id": 4,
+        "titulo": "test",
+        "descripcion": null,
+        "theta": 2.4137587851274,
+        "phi": -0.40112466911071,
+        "target_espacio_id": null,
+        "tipo": "info"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "nombre": "Pasillo Bloque C - A",
+    "slug": "pasillo-bloque-c-a",
+    "hotspots": [
+      {
+        "id": 17,
+        "espacio_id": 5,
+        "titulo": "Cafeteria",
+        "descripcion": null,
+        "theta": 0.94433042821368,
+        "phi": -0.14825406917099,
+        "target_espacio_id": 6,
+        "tipo": "info"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "nombre": "Cafeteria",
+    "slug": "cafeteria",
+    "hotspots": [
+      {
+        "id": 18,
+        "espacio_id": 6,
+        "titulo": "Cancha FESC",
+        "descripcion": null,
+        "theta": 0.6869798735147,
+        "phi": 0.023015650768495,
+        "target_espacio_id": 7,
+        "tipo": "info"
+      },
+      {
+        "id": 23,
+        "espacio_id": 6,
+        "titulo": "dfgh",
+        "descripcion": null,
+        "theta": -0.053840737358705,
+        "phi": -0.29372559226277,
+        "target_espacio_id": 8,
+        "tipo": "info"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "nombre": "Cancha FESC",
+    "slug": "cancha-fesc",
+    "hotspots": [
+      {
+        "id": 19,
+        "espacio_id": 7,
+        "titulo": "Bloque B",
+        "descripcion": null,
+        "theta": 2.9908565357904,
+        "phi": 0.14757906115053,
+        "target_espacio_id": 8,
+        "tipo": "info"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "nombre": "Bloque B segundo Piso",
+    "slug": "bloque-b-segundo-piso",
+    "hotspots": [
+      {
+        "id": 20,
+        "espacio_id": 8,
+        "titulo": "Unidad de desarrollo",
+        "descripcion": null,
+        "theta": 0.98663175300819,
+        "phi": 0.16919084968313,
+        "target_espacio_id": 9,
+        "tipo": "info"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "nombre": "Unidad De Desarrollo FESC",
+    "slug": "unidad-de-desarrollo-fesc",
+    "hotspots": []
+  }
+]

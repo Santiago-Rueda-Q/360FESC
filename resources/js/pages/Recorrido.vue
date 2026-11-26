@@ -36,6 +36,15 @@
                 <p>{{ selectedHotspot.descripcion }}</p>
             </div>
         </Transition>
+
+        <!-- Modal Inferior del Mapa de Ubicacion FESC -->
+        <CampusBottomMapModal 
+            v-if="showMap"
+            :locations="locations"
+            :currentSlug="slug"
+            @close="showMap = false"
+            @navigate="handleNavigateFromMap"
+        />
     </div>
 </template>
 

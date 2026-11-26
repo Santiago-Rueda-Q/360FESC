@@ -47,9 +47,15 @@
             </nav>
 
             <div class="sidebar-footer">
-                <button class="icon-btn" @click="$emit('show-info')" v-html="Icons.Info" title="Información"></button>
-                <button class="icon-btn" @click="$emit('show-location')" v-html="Icons.MapPin" title="Ubicación"></button>
-                <button class="icon-btn" @click="$emit('show-gallery')" v-html="Icons.Maximize" title="Mapa"></button>
+                <button class="icon-btn" @click="$emit('show-info')" title="Información">
+                    <span class="icon-inner" v-html="Icons.Info"></span>
+                </button>
+                <button class="icon-btn" @click="$emit('show-location')" title="Ubicación GPS">
+                    <span class="icon-inner" v-html="Icons.MapPin"></span>
+                </button>
+                <button class="icon-btn map-btn-action" @click="$emit('show-gallery')" title="Plano del Campus">
+                    <img src="https://recorridos360.poligran.edu.co/recorrido1/skin/IconButton_2BBEA1DF_35B3_BA4B_41B8_DE69AA453A15.png" alt="Mapa" class="map-icon-img" />
+                </button>
             </div>
         </div>
     </div>

@@ -73,6 +73,7 @@
             v-if="showZoneModal" 
             :zona="zoneForm" 
             :campus="currentCampus"
+            :allEspacios="espacios"
             @close="showZoneModal = false"
             @save="saveZone" 
         />
