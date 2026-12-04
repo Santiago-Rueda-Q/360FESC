@@ -6,7 +6,7 @@
             <div v-if="!previewUrl && !isUploading" class="upload-placeholder">
                 <span class="upload-icon" v-html="Icons.Upload"></span>
                 <p>Haz clic o arrastra una imagen panorámica (360°)</p>
-                <small>Formatos: JPG, PNG, WEBP</small>
+                <small>Formatos: JPG, PNG, WEBP (Máx. 50MB, sin pérdida de calidad)</small>
             </div>
 
             <div v-if="previewUrl" class="image-preview-container">

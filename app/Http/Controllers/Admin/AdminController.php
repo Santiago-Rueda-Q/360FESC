@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Espacio;
 use App\Models\Hotspot;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class AdminController extends Controller
 {
@@ -101,47 +102,30 @@ class AdminController extends Controller
     public function uploadPanorama(Request $request)
     {
         $request->validate([
-            'imagen' => 'required|image|mimes:jpeg,png,jpg,webp|max:20480', // Aumentado a 20MB para fotos 360 pro
+            'imagen' => 'required|image|mimes:jpeg,png,jpg,webp|max:51200', // Hasta 50MB para panoramas 360 de alta resolución
         ]);
 
         if ($request->hasFile('imagen')) {
             $file = $request->file('imagen');
-            $originalName = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
-            $fileName = 'panorama_' . time() . '_' . $originalName . '.webp';
-            $storagePath = storage_path('app/public/panoramas/' . $fileName);
+            $originalName = Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) ?: 'panorama';
+            $extension = strtolower($file->getClientOriginalExtension() ?: 'webp');
+            $fileName = 'panorama_' . time() . '_' . $originalName . '.' . $extension;
+            $directory = storage_path('app/public/panoramas');
 
             // Asegurar que el directorio existe
-            if (!file_exists(storage_path('app/public/panoramas'))) {
-                mkdir(storage_path('app/public/panoramas'), 0755, true);
+            if (!file_exists($directory)) {
+                mkdir($directory, 0755, true);
             }
 
-            // Convertir a WebP usando GD
-            $image = null;
-            $extension = strtolower($file->getClientOriginalExtension());
-
             try {
-                if ($extension === 'jpeg' || $extension === 'jpg') {
-                    $image = imagecreatefromjpeg($file->getRealPath());
-                } elseif ($extension === 'png') {
-                    $image = imagecreatefrompng($file->getRealPath());
-                    imagepalettetotruecolor($image);
-                    imagealphablending($image, true);
-                    imagesavealpha($image, true);
-                } elseif ($extension === 'webp') {
-                    $image = imagecreatefromwebp($file->getRealPath());
-                }
+                // Conservar el archivo original sin recompresión con pérdida para mantener máxima nitidez en el visor 360
+                $file->move($directory, $fileName);
 
-                if ($image) {
-                    // Guardar con calidad 90 para balance perfecto entre peso y nitidez 360
-                    imagewebp($image, $storagePath, 90);
-                    imagedestroy($image);
-
-                    return response()->json([
-                        'url' => asset('storage/panoramas/' . $fileName)
-                    ]);
-                }
+                return response()->json([
+                    'url' => asset('storage/panoramas/' . $fileName)
+                ]);
             } catch (\Exception $e) {
-                return response()->json(['message' => 'Error procesando imagen: ' . $e->getMessage()], 500);
+                return response()->json(['message' => 'Error guardando la imagen: ' . $e->getMessage()], 500);
             }
         }
 

@@ -2,14 +2,24 @@ import * as THREE from 'three';
 
 export const setupControls = (bridge) => {
     // Access helpers to keep the code clean
-    const { state, camera, raycaster, mouse, hotspotsGroup, sphere, props, emit } = bridge;
+    const { state, container, camera, raycaster, mouse, hotspotsGroup, sphere, props, emit } = bridge;
+
+    const updateMouseNDC = (event) => {
+        const rect = container?.value?.getBoundingClientRect();
+        if (rect && rect.width > 0 && rect.height > 0) {
+            mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+            mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+        } else {
+            mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+            mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+        }
+    };
 
     const onPointerDown = (event) => {
         if (event.isPrimary === false) return;
         
         // Raycasting for hotspots
-        mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
-        mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+        updateMouseNDC(event);
         raycaster.setFromCamera(mouse, camera);
         const intersects = raycaster.intersectObjects(hotspotsGroup.children, true);
         
@@ -42,8 +52,7 @@ export const setupControls = (bridge) => {
             Math.abs(event.clientX - state.onPointerDownMouseX) < 5 && 
             Math.abs(event.clientY - state.onPointerDownMouseY) < 5) {
             
-            mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
-            mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+            updateMouseNDC(event);
             raycaster.setFromCamera(mouse, camera);
             
             const intersects = raycaster.intersectObject(sphere);
@@ -62,7 +71,7 @@ export const setupControls = (bridge) => {
 
     const onDocumentMouseWheel = (event) => {
         const fov = camera.fov + event.deltaY * 0.05;
-        camera.fov = THREE.MathUtils.clamp(fov, 10, 75);
+        camera.fov = THREE.MathUtils.clamp(fov, 20, 78);
         camera.updateProjectionMatrix();
     };
 
